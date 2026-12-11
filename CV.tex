@@ -1,0 +1,121 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{mathptmx}
+\usepackage{microtype}
+\usepackage[letterpaper,top=0.55in,bottom=0.55in,left=0.5in,right=0.5in]{geometry}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\definecolor{linkblue}{HTML}{0563C1}
+
+\hypersetup{
+  colorlinks=true,
+  urlcolor=linkblue,
+  linkcolor=linkblue,
+  pdfauthor={Seyed Mostafa Hashemian},
+  pdftitle={CV - Seyed Mostafa Hashemian},
+  pdfcreator={LaTeX}
+}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.08}
+
+% Dimensiones reutilizables para alineación y espaciado consistente
+\newlength{\datecolwidth}
+\setlength{\datecolwidth}{5.2cm}
+\newlength{\entrysep}
+\setlength{\entrysep}{8pt}
+\newlength{\subheadsep}
+\setlength{\subheadsep}{2.5pt}
+
+% Formato uniforme de secciones con regla horizontal y protección contra viudas
+\titleformat{\section}
+  {\normalsize\bfseries}
+  {}
+  {0pt}
+  {}
+  [\vspace{2pt}\titlerule]
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+
+% Entradas repetibles con columna fija derecha alineada al margen
+\newcommand{\cventry}[3]{%
+  \needspace{4\baselineskip}%
+  \noindent\begin{tabularx}{\linewidth}{@{}X >{\raggedleft\arraybackslash}p{\datecolwidth}@{}}%
+    \textbf{#1} & #2 \\%
+  \end{tabularx}%
+  \par\nopagebreak\vspace{\subheadsep}%
+  \noindent\emph{#3}\par\vspace{\entrysep}%
+}
+
+\newcommand{\cvexperience}[5]{%
+  \needspace{5\baselineskip}%
+  \noindent\begin{tabularx}{\linewidth}{@{}X >{\raggedleft\arraybackslash}p{\datecolwidth}@{}}%
+    \textbf{#1} & #2 \\%
+    #3 & #4 \\%
+  \end{tabularx}%
+  \par\nopagebreak\vspace{\subheadsep}%
+  \noindent\emph{#5}\par\vspace{\entrysep}%
+}
+
+\begin{document}
+
+\begin{center}
+  {\large\bfseries Seyed Mostafa Hashemian}\\[6pt]
+  \href{mailto:smostafahashem123@gmail.com}{smostafahashem123@gmail.com} |
+  \href{https://smostafah1.github.io/}{https://smostafah1.github.io} |
+  \href{https://www.linkedin.com/in/smostafah}{www.linkedin.com/in/smostafah} |
+  \textbf{+34 623 40 38 06}
+\end{center}
+
+\section*{Resumen}
+Ingeniero Informático apasionado por construir software eficiente y utilizar la IA para la automatización de procesos. Me especializo en el desarrollo de agentes/sistemas inteligentes, bots personalizados y herramientas que resuelven problemas del mundo real. Con un gran interés en la optimización de flujos de trabajo mediante la integración de LLMs. Mi objetivo a futuro es cursar un Máster en Ciberseguridad para fusionar la protección de sistemas con la automatización inteligente.
+
+\section*{Educación}
+\cventry{42 Madrid}{Agosto 2024 -- Febrero 2027}{%
+  Formación práctica e intensiva en programación y software. Aprendizaje basado en proyectos reales y evaluación entre pares, sin clases ni profesores. Enfoque directo en lógica, pensamiento crítico y resolución colaborativa de problemas.%
+}
+
+\cventry{Universidad Politécnica de Madrid \textasciitilde{} Grado en Ingeniería Informática}{Septiembre 2022 -- Febrero 2027}{%
+  Formación en ingeniería del software, algoritmos, estructuras de datos, bases de datos, sistemas operativos, redes y arquitectura de computadores. Desarrollo de soluciones informáticas aplicando fundamentos matemáticos y de ingeniería.%
+}
+
+\section*{Experiencia}
+\cvexperience{Ontology Engineering Group}{Madrid, España}{Estudiante en prácticas de ingeniería}{Enero 2026 -- Junio 2026}{%
+  Participación en proyectos de Ingeniería Ontológica orientados al aseguramiento de calidad y validación de modelos semánticos. Diseño e implementación de flujos automatizados de generación y ejecución de pruebas, análisis de resultados y auditoría semántica asistida por modelos de lenguaje. Desarrollo de herramientas de soporte en Python para facilitar la validación reproducible y escalable de ontologías en entornos de Web Semántica y Linked Data.%
+}
+
+\section*{Proyectos}
+\cventry{Sistema Inteligente Multiagente}{Abril 2025 -- Mayo 2025}{%
+  Diseñé e implementé un sistema multiagente utilizando el framework JADE para recopilar y clasificar inteligentemente datos turísticos de APIs externas como Foursquare. El sistema tiene tres agentes especializados: Adquisición de datos, algoritmo de puntuación, interfaz gráfica. También cuenta con caché inteligente y manejo de concurrencia para un alto rendimiento.%
+}
+
+\cventry{Planificador del Metro de Buenos Aires}{Octubre 2024 -- Noviembre 2024}{%
+  Creé un planificador de rutas interactivo que aplica el algoritmo A* para calcular las rutas óptimas en la red del metro de Buenos Aires. Las funciones incluyen búsqueda de rutas en tiempo real, animación visual de la ruta, programación basada en horarios y planificación de múltiples rutas. Apliqué conceptos fundamentales de IA y algoritmos para resolver un problema de transporte del mundo real.%
+}
+
+\cventry{Sokoban}{Abril 2025 -- Junio 2025}{%
+  Desarrollé desde cero una versión moderna del clásico juego Sokoban, aplicando principios sólidos de programación orientada a objetos, diseño MVC y pruebas automatizadas. El proyecto incluye niveles progresivos, sistema de deshacer ilimitado, guardado/carga de partidas, puntuaciones, estadísticas y un editor de niveles propio. Implementé integración continua mediante Maven y pipeline CI/CD.%
+}
+
+\section*{Habilidades}
+\begin{itemize}[leftmargin=0pt, label={}, itemsep=5pt, parsep=0pt, topsep=0pt]
+  \item \textbf{Lenguajes de Programación:} Python, Java, C, C++
+  \item \textbf{Entornos de desarrollo integrados y asistentes de IA:} Antigravity, Cursor, Windsurf, GitHub Copilot, Android Studio
+  \item \textbf{Tecnologías y Herramientas:} JADE, Git, Maven, CI/CD, API REST, Unity, Linux
+  \item \textbf{Idiomas:} Español (Nativo/Bilingüe), Inglés (Profesional), Persa (Profesional)
+\end{itemize}
+
+\end{document}
